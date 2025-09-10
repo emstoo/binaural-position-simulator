@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Binaural Position Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.1/p5.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <h1>Binaural Position Simulator</h1>
+        <p>Select an audio/video file and move the sound sources.</p>
+      </header>
+
+      <main>
+        <div id="canvas-container">
+          <video id="video-player"></video>
+        </div>
+
+        <div class="controls-panel">
+          <div class="file-input-wrapper">
+            <label for="file-input" class="button">
+              <i class="fa-solid fa-file-audio"></i> Choose File
+            </label>
+            <input type="file" id="file-input" accept="audio/*,video/*" />
+            <p id="warning"></p>
+          </div>
+
+          <div class="seek-container">
+            <span id="time-display-current">0:00</span>
+            <input type="range" id="seek-bar" value="0" step="0.1" disabled />
+            <span id="time-display-duration">0:00</span>
+            <input type="text" id="time-input" placeholder="m:ss" disabled />
+          </div>
+
+          <div class="controls-group">
+            <div class="play-pause-wrapper">
+              <button id="play-button" class="icon-button" disabled>
+                <i class="fa-solid fa-play"></i>
+              </button>
+              <button id="pause-button" class="icon-button" disabled>
+                <i class="fa-solid fa-pause"></i>
+              </button>
+            </div>
+            <button id="reset-button" class="button">Reset Positions</button>
+            <div id="video-toggle-container" class="toggle-wrapper">
+              <span>Video ON/OFF</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="video-toggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rolloff-control">
+            <span>Distance Rolloff</span>
+            <div class="button-group" id="rolloff-group">
+              <button class="button small" data-rolloff="1.5">Low</button>
+              <button class="button small active" data-rolloff="2.5">
+                Medium
+              </button>
+              <button class="button small" data-rolloff="4.0">High</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
