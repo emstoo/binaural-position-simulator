@@ -3,6 +3,8 @@
 The Binaural Position Simulator is a web application that allows users to interactively experience spatial audio using the Web Audio API's HRTF (Head-Related Transfer Function).
 Users can load an audio or video file and manipulate the positions of the left and right sound sources in a 2D space via drag-and-drop, observing the real-time changes in sound perception.
 
+[Demo site](https://emstoo.github.io/binaural-position-simulator/)
+
 ## Features
 
 - **File Loading**: Load and play local audio files (e.g., `.mp3`, `.wav`) or video files (e.g., `.mp4`).
